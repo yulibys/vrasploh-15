@@ -1,0 +1,16 @@
+from pathlib import Path
+import re,base64,json
+dist=Path('dist')
+s=(dist/'index.html').read_text()
+def embed(f,mime):return 'data:'+mime+';base64,'+base64.b64encode(f.read_bytes()).decode()
+css=next((dist/'assets').glob('*.css')).read_text()
+for f in (dist/'fonts').glob('*.ttf'):css=css.replace('/fonts/'+f.name,embed(f,'font/ttf'))
+js=next((dist/'assets').glob('*.js')).read_text()
+assets={p.stem:embed(p,'image/webp') for p in (dist/'photos').glob('*.webp')}
+assert len(assets)==29
+js,n=re.subn(r'"/photos/"\+(\w+)\+"\.webp"',r'window.embeddedPhotos[\1]',js)
+assert n==1
+s=re.sub('<script [^>]+></script>','',s)
+s=re.sub('<link [^>]*stylesheet[^>]*>',lambda m:'<style>'+css+'</style>',s)
+s=s.replace('</body>','<script>window.embeddedPhotos='+json.dumps(assets)+'</script><script type="module">'+js.replace('</script','<\\/script')+'</script></body>')
+Path('../vrasploh-15.html').write_text(s)

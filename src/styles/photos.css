@@ -1,0 +1,36 @@
+.pic.photograph,
+dialog .pic.casePhoto.photograph {
+  background-size: cover !important;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-color: var(--bg);
+}
+.s0 .pic.photograph.p3 {
+  background-position: 50% 45%;
+}
+.s6 .pic.photograph {
+  background-position: 50% 37%;
+}
+@media (hover: none) {
+  .reveal.photograph span {
+    color: white !important;
+    text-shadow: 0 1px 5px #000;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] article {
+    animation: appear 0.38s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      filter: blur(3px);
+    }
+  }
+}
+.stage .photograph:after {
+  display: none;
+}
+.stage .pic.photograph {
+  opacity: 1;
+}
