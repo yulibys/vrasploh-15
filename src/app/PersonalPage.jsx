@@ -1,6 +1,7 @@
 import { Header } from "../components/personal/Header";
 import { Hero } from "../components/personal/Hero";
 import { HowItWorks } from "../components/personal/HowItWorks";
+import { Scenario } from "../components/personal/Scenario";
 import { Timeline } from "../components/personal/Timeline";
 import { Rules } from "../components/personal/Rules";
 import { Pricing } from "../components/personal/Pricing";
@@ -16,6 +17,7 @@ export function PersonalPage() {
         <main>
           <Hero />
           <HowItWorks />
+          <Scenario />
           <Timeline />
           <Rules />
           <Pricing />

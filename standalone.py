@@ -8,6 +8,7 @@ for f in (dist/'fonts').glob('*.ttf'):css=css.replace('/fonts/'+f.name,embed(f,'
 js=next((dist/'assets').glob('*.js')).read_text()
 assets={p.stem:embed(p,'image/webp') for p in (dist/'photos').glob('*.webp')}
 assert len(assets)==29
+s=s.replace('src="/photos/keys.webp"', 'src="'+assets['keys']+'"')
 js,n=re.subn(r'"/photos/"\+(\w+)\+"\.webp"',r'window.embeddedPhotos[\1]',js)
 assert n==1
 s=re.sub('<script [^>]+></script>','',s)
