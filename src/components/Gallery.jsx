@@ -1,3 +1,4 @@
+import { mountPanorama } from "../lib/panorama";
 import React, { useState, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
@@ -54,6 +55,7 @@ function Gallery() {
       label.classList.add("storyname");
       label.textContent = "0" + (v + 1) + "  " + cases[v][0];
     });
+    return mountPanorama(page.querySelector(".s0 .p3"));
   }, []);
   return (
     <dialog

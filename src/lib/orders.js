@@ -3,7 +3,7 @@ export function bindOrders() {
     const form = button.closest(".form");
     const status = form.querySelector(".answer");
     button.onclick = async () => {
-      const [name, contact, details] = Array.from(
+      const [name, contact, details, limits] = Array.from(
         form.querySelectorAll(".field"),
         (input) => input.value.trim(),
       );
@@ -28,10 +28,15 @@ export function bindOrders() {
             name,
             contact,
             details,
+            limits,
             budget,
             personal: form.classList.contains("s6"),
           }),
         });
+        if (response.status === 429) {
+          status.textContent = "Подождите пару секунд и повторите.";
+          return;
+        }
         if (!response.ok) throw Error();
         status.textContent = "Заявка отправлена. Мы свяжемся с вами.";
         form.querySelectorAll(".field").forEach((field) => (field.value = ""));

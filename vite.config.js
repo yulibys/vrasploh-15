@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import { build } from "esbuild";
 import { createElement } from "react";
@@ -25,7 +26,8 @@ export default defineConfig({
     {
       name: "landing-pages",
       async transformIndexHtml(html) {
-        return html.replace("<!--pages-->", await renderPages());
+        const icon = readFileSync(new URL("./public/pair.svg", import.meta.url)).toString("base64");
+        return html.replace("/pair.svg", "data:image/svg+xml;base64," + icon).replace("<!--pages-->", await renderPages());
       },
       handleHotUpdate({ file, server }) {
         if (file.endsWith(".jsx")) server.ws.send({ type: "full-reload" });

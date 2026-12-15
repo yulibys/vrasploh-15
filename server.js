@@ -1,3 +1,4 @@
+import { callTelegram, formatOrder } from "./telegram.js";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
@@ -11,6 +12,7 @@ const types = {
   ".css": "text/css",
   ".js": "text/javascript",
   ".webp": "image/webp",
+  ".svg": "image/svg+xml",
   ".ttf": "font/ttf",
 };
 let nextSend = 0;
@@ -34,41 +36,16 @@ async function order(req) {
   } catch {
     return 400;
   }
-  if (!data || typeof data.personal !== "boolean") return 400;
-  const { name, contact, details = "", budget = "не указан", personal } = data;
-  if (
-    [name, contact, details, budget].some((x) => typeof x !== "string") ||
-    !name.trim() ||
-    !contact.trim() ||
-    name.length > 100 ||
-    contact.length > 160 ||
-    details.length > 1500 ||
-    budget.length > 80
-  )
-    return 400;
+  const text = formatOrder(data);
+  if (!text) return 400;
   if (Date.now() < nextSend) return 429;
-  nextSend = Date.now() + 3500;
-  const text = [
-    "Врасплох · " + (personal ? "Для себя" : "Для друга"),
-    name,
-    contact,
-    "Бюджет: " + budget,
-    details,
-  ].join("\n");
-  const api = await fetch(
-    "https://api.telegram.org/bot" + token + "/sendMessage",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chat,
-        text,
-        link_preview_options: { is_disabled: true },
-      }),
-      signal: AbortSignal.timeout(9000),
-    },
-  );
-  return api.ok && (await api.json()).ok ? 204 : 502;
+  nextSend = Date.now() + 1500;
+  await callTelegram(token, "sendMessage", {
+    chat_id: chat,
+    text,
+    link_preview_options: { is_disabled: true },
+  });
+  return 204;
 }
 createServer(async (req, res) => {
   const end = (code) => {
@@ -80,9 +57,32 @@ createServer(async (req, res) => {
     if (path === "/api/orders") {
       return end(req.method === "POST" ? await order(req) : 405);
     }
+    if (path === "/video/restaurant.mp4") {
+      const data = await readFile("dist/video/restaurant.mp4");
+      const headers = { "Content-Type": "video/mp4", "Accept-Ranges": "bytes" };
+      const range = req.headers.range;
+      if (!range) {
+        res.writeHead(200, { ...headers, "Content-Length": data.length });
+        return res.end(data);
+      }
+      const match = /^bytes=(\d+)-(\d*)$/.exec(range);
+      const start = Number(match?.[1]),
+        last = Math.min(Number(match?.[2] || data.length - 1), data.length - 1);
+      if (!match || start > last) {
+        res.setHeader("Content-Range", "bytes */" + data.length);
+        return end(416);
+      }
+      res.writeHead(206, {
+        ...headers,
+        "Content-Range": "bytes " + start + "-" + last + "/" + data.length,
+        "Content-Length": last - start + 1,
+      });
+      return res.end(data.subarray(start, last + 1));
+    }
     const file = path === "/" ? "/index.html" : path;
     if (
       file !== "/index.html" &&
+      file !== "/pair.svg" &&
       !/^\/(photos|fonts|assets)\/[\w.-]+\.(js|css|webp|ttf)$/.test(file)
     )
       return end(404);

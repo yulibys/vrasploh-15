@@ -32,6 +32,10 @@ test("All friend photos, budget alternatives and six stories", async () => {
         "utf8",
       ),
     );
+    const movie = d.querySelector('[data-page="0"] .s0 .p3 video');
+    assert.ok(movie.muted && movie.playsInline && movie.loop);
+    assert.equal(d.querySelectorAll("video").length, 1);
+    assert.ok(existsSync("dist/video/restaurant.mp4"));
     const pics = [...d.querySelectorAll('[data-page="0"] .pic')];
     assert.equal(pics.length, 26);
     const names = new Set();
