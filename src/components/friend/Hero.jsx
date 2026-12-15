@@ -86,16 +86,15 @@ export function Hero() {
         style={{
           left: "3.37302%",
           top: "calc(var(--u)*408)",
-          width: "24.07407%",
-          height: "calc(var(--u)*57)",
+          width: "28.07407%",
+          height: "calc(var(--u)*80)",
           fontSize: "1rem",
           lineHeight: "1.1875rem",
           letterSpacing: "-0.07em",
           textAlign: "left",
         }}
       >
-        Разыграем смешную сценку для вашего друга или любого другого человека в
-        привычной для него обстановке, застав его врасплох
+        Придумаем для вашего друга сцену в знакомой обстановке. Идею возьмём на себя.
       </div>
       <div
         className="text t2  dim"
@@ -111,21 +110,6 @@ export function Hero() {
         }}
       >
         Бюро ситуативного юмора
-      </div>
-      <div
-        className="text t3  medium dim"
-        style={{
-          left: "57.80423%",
-          top: "calc(var(--u)*784)",
-          width: "14.6164%",
-          height: "calc(var(--u)*57)",
-          fontSize: "1rem",
-          lineHeight: "1.1875rem",
-          letterSpacing: "-0.07em",
-          textAlign: "left",
-        }}
-      >
-        Устроим вашему другу историю, над которой вы будете смеяться вместе
       </div>
       <button
         className="text t5  link"
@@ -145,7 +129,7 @@ export function Hero() {
       </button>
       <button
         className="abs btn medium"
-        data-go="3"
+        data-go="8"
         style={{
           left: "42.98942%",
           top: "calc(var(--u)*325)",
@@ -154,7 +138,7 @@ export function Hero() {
           fontSize: "1.0625rem",
         }}
       >
-        Посмотреть примеры
+        Записаться на беседу
       </button>
       <i
         className="pair"

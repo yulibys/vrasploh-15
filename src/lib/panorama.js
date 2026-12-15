@@ -1,4 +1,4 @@
-export function mountPanorama(button) {
+export function mountPanorama(button, source = window.panoramaSource || "/video/restaurant.mp4") {
   const film = document.createElement("video");
   film.className = "panorama";
   film.muted = true;
@@ -18,7 +18,7 @@ export function mountPanorama(button) {
     }
     film.hidden = false;
     if (!film.hasAttribute("src"))
-      film.src = window.panoramaSource || "/video/restaurant.mp4";
+      film.src = source;
     film.play().catch(() => {
       if (film.paused) film.classList.remove("playing");
     });

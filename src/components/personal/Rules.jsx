@@ -2,7 +2,7 @@ export function Rules() {
   return (
     <section
       className="custom c3"
-      aria-label="Правила"
+      aria-label="Границы игры"
       style={{ height: "39.75rem" }}
     >
       <svg
@@ -37,7 +37,7 @@ export function Rules() {
           lineHeight: "3.6875rem",
         }}
       >
-        Правила
+        Границы
       </div>
       <div
         className="piece medium title headline"

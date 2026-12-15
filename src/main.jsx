@@ -195,7 +195,10 @@ function choose(i, mirror = true) {
   }
 }
 for (let b of all(".tab")) b.onclick = () => choose(+b.dataset.tab);
-for (let r of all("[type=radio]")) r.onchange = () => choose(+r.value, false);
+for (let r of all('[type=radio][name="budget"]'))
+  r.onchange = () => {
+    if (/^[0-3]$/.test(r.value)) choose(+r.value, false);
+  };
 
 for (let b of all(".faq button"))
   b.onclick = () => {

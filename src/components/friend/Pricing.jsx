@@ -89,14 +89,14 @@ export function Pricing() {
           left: "67.79101%",
           top: "calc(var(--u)*439)",
           width: "17.59259%",
-          height: "calc(var(--u)*48)",
+          height: "calc(var(--u)*96)",
           fontSize: "1.125rem",
           lineHeight: "1.5rem",
           letterSpacing: "-0.06em",
           textAlign: "left",
         }}
       >
-        Это ориентиры. Точную смету согласуем после беседы.
+        Ориентиры. Съёмку и монтаж согласуем в смете.
       </div>
       <button
         className="abs btn medium"

@@ -3486,3 +3486,44 @@ section .edge12 {
     }
   }
 }
+
+.form label.budget-unknown { white-space: nowrap; }
+dialog article strong { font-weight: 500; color: var(--title); }
+dialog article .case-note { color: var(--dim); font-size: .9rem; }
+
+@media (min-width: 62.001em) {
+  /* The final step stays inside its grid cell at shorter viewport heights. */
+  [data-page="0"] .s1 :is(.t5, .t8, .t11) {
+    font-size: calc(var(--u) * 16);
+    line-height: calc(var(--u) * 18);
+    height: auto !important;
+  }
+  [data-page="0"] .s1 .t11 {
+    top: auto !important;
+    bottom: calc(var(--u) * 29);
+  }
+}
+
+/* Underlines follow the text width and fade in without a bouncing stroke. */
+.link {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .26em;
+  transition: text-decoration-color .22s ease, color .22s ease;
+}
+.link::after,
+.link:hover::after,
+.link:focus-visible::after,
+.link[aria-pressed="true"]::after {
+  content: none;
+  animation: none;
+}
+.link:hover,
+.link:focus-visible,
+.link[aria-pressed="true"] {
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+}

@@ -48,3 +48,7 @@ dialog .pic.casePhoto.photograph {
 .panorama.playing {
   opacity: 1;
 }
+
+.s0 .p2 .panorama {
+  object-position: center;
+}

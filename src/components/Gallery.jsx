@@ -55,7 +55,9 @@ function Gallery() {
       label.classList.add("storyname");
       label.textContent = "0" + (v + 1) + "  " + cases[v][0];
     });
-    return mountPanorama(page.querySelector(".s0 .p3"));
+    const stopRestaurant = mountPanorama(page.querySelector(".s0 .p3"));
+    const stopDoor = mountPanorama(page.querySelector(".s0 .p2"), window.gloveDoorSource || "/video/glove-door.mp4");
+    return () => { stopRestaurant(); stopDoor(); };
   }, []);
   return (
     <dialog
@@ -91,8 +93,9 @@ function Gallery() {
       </header>
       <article key={active} aria-live="polite">
         <h2 id="caseTitle">{title}</h2>
-        <p>{first}</p>
-        <p>{second}</p>
+        <p><strong>Завязка</strong><br />{first}</p>
+        <p><strong>Развитие сцены</strong><br />{second}</p>
+        <p className="case-note">Пример сценария. Для вашего друга придумаем отдельную историю.</p>
       </article>
       <footer>
         <button onClick={() => move(-1)}>← Назад</button>

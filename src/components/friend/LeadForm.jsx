@@ -97,7 +97,7 @@ export function LeadForm() {
           textAlign: "left",
         }}
       >
-        Примерный бюджет проекта
+        Примерный бюджет проекта <span className="optional">(необязательно)</span>
       </div>
       <div
         className="text t5  medium"
@@ -112,7 +112,7 @@ export function LeadForm() {
           textAlign: "left",
         }}
       >
-        Расскажите о постановке в двух словах{" "}
+        Кого и с каким поводом поздравляем?{" "}
         <span className="optional">(необязательно)</span>
       </div>
       <input
@@ -129,8 +129,8 @@ export function LeadForm() {
       />
       <input
         className="field t7"
-        placeholder="Телефон или телеграм "
-        aria-label="Телефон или телеграм "
+        placeholder="Телефон или Telegram "
+        aria-label="Телефон или Telegram "
         autoComplete="off"
         style={{
           left: "44.17989%",
@@ -141,8 +141,8 @@ export function LeadForm() {
       />
       <input
         className="field t8"
-        placeholder="Ответ"
-        aria-label="Ответ"
+        placeholder="Например, день рождения. Можно оставить пустым"
+        aria-label="Повод и несколько слов о друге, необязательно"
         autoComplete="off"
         style={{
           left: "44.17989%",
@@ -223,6 +223,15 @@ export function LeadForm() {
       >
         <input type="radio" name="budget" value="3" />
         от 500 тысяч ₽
+      </label>
+      <label className="budget-unknown" style={{
+        left: "74.66931%",
+        top: "calc(var(--u)*766)",
+        width: "21.95767%",
+        height: "calc(var(--u)*30)",
+      }}>
+        <input type="radio" name="budget" value="unknown" />
+        Пока не знаю
       </label>
       <div
         className="answer"

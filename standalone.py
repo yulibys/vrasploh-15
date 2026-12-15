@@ -13,5 +13,5 @@ assert n==1
 s=re.sub('<script [^>]+></script>','',s)
 s=re.sub('<link [^>]*stylesheet[^>]*>',lambda m:'<style>'+css+'</style>',s)
 s=s.replace('</body>','<script>window.embeddedPhotos='+json.dumps(assets)+'</script><script type="module">'+js.replace('</script','<\\/script')+'</script></body>')
-s=s.replace('<body>','<body><script>window.panoramaSource="'+embed(dist/'video/restaurant.mp4','video/mp4')+'"</script>')
-Path('../vrasploh-spoon.html').write_text(s)
+s=s.replace('<body>','<body><script>window.panoramaSource="'+embed(dist/'video/restaurant.mp4','video/mp4')+'";window.gloveDoorSource="'+embed(dist/'video/glove-door.mp4','video/mp4')+'"</script>')
+Path('../vrasploh-ux.html').write_text(s)

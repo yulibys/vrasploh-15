@@ -24,7 +24,7 @@ export function Header() {
         style={{ left: "52.51322751322751%" }}
         data-go="3"
       >
-        Правила
+        Границы игры
       </button>
       <button
         className="abs link navlink"

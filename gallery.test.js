@@ -34,7 +34,13 @@ test("All friend photos, budget alternatives and six stories", async () => {
     );
     const movie = d.querySelector('[data-page="0"] .s0 .p3 video');
     assert.ok(movie.muted && movie.playsInline && movie.loop);
-    assert.equal(d.querySelectorAll("video").length, 1);
+    assert.equal(d.querySelectorAll("video").length, 2);
+    const door = d.querySelector('[data-page="0"] .s0 .p2 video');
+    assert.ok(door.muted && door.playsInline && door.loop);
+    assert.ok(existsSync("dist/video/glove-door.mp4"));
+    const hero = d.querySelector('[data-page="0"] .s0');
+    assert.ok(!hero.textContent.includes("Посмотреть примеры"));
+    assert.equal(hero.querySelector(".btn").dataset.go, "8");
     assert.ok(existsSync("dist/video/restaurant.mp4"));
     const pics = [...d.querySelectorAll('[data-page="0"] .pic')];
     assert.equal(pics.length, 26);
