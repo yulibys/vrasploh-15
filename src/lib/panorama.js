@@ -8,9 +8,29 @@ export function mountPanorama(button, source = window.panoramaSource || "/video/
   film.preload = "none";
   film.setAttribute("aria-hidden", "true");
   button.prepend(film);
+  // Blend the tail into the actual first frame without a second video download.
+  const opening = document.createElement("canvas");
+  opening.className = "panorama";
+  opening.setAttribute("aria-hidden", "true");
+  opening.style.transition = "none";
+  film.after(opening);
+  let frame;
+  function blend() {
+    const remaining = film.duration - film.currentTime;
+    opening.style.opacity = String(Math.max(0, 1 - remaining / 0.38));
+    frame = film.requestVideoFrameCallback(blend);
+  }
+  film.onloadeddata = () => {
+    if (!film.requestVideoFrameCallback || !film.videoWidth) return;
+    opening.width = film.videoWidth;
+    opening.height = film.videoHeight;
+    opening.getContext("2d")?.drawImage(film, 0, 0);
+    frame = film.requestVideoFrameCallback(blend);
+  };
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let visible = false;
   function sync() {
+    opening.hidden = motion.matches;
     if (!visible || document.hidden || motion.matches) {
       if (!film.paused) film.pause();
       film.hidden = motion.matches;
@@ -40,6 +60,8 @@ export function mountPanorama(button, source = window.panoramaSource || "/video/
     document.removeEventListener("visibilitychange", sync);
     motion.removeEventListener("change", sync);
     if (!film.paused) film.pause();
+    if (frame !== undefined) film.cancelVideoFrameCallback(frame);
+    opening.remove();
     film.remove();
   };
 }

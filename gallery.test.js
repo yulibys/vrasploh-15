@@ -34,16 +34,13 @@ test("All friend photos, budget alternatives and six stories", async () => {
     );
     const movie = d.querySelector('[data-page="0"] .s0 .p3 video');
     assert.ok(movie.muted && movie.playsInline && movie.loop);
-    assert.equal(d.querySelectorAll("video").length, 2);
-    const door = d.querySelector('[data-page="0"] .s0 .p2 video');
-    assert.ok(door.muted && door.playsInline && door.loop);
-    assert.ok(existsSync("dist/video/glove-door.mp4"));
+    assert.equal(d.querySelectorAll("video").length, 1);
     const hero = d.querySelector('[data-page="0"] .s0');
     assert.ok(!hero.textContent.includes("Посмотреть примеры"));
     assert.equal(hero.querySelector(".btn").dataset.go, "8");
     assert.ok(existsSync("dist/video/restaurant.mp4"));
     const pics = [...d.querySelectorAll('[data-page="0"] .pic')];
-    assert.equal(pics.length, 26);
+    assert.equal(pics.length, 19);
     const names = new Set();
     function check(el) {
       const path = el.style.backgroundImage.match(
@@ -57,7 +54,7 @@ test("All friend photos, budget alternatives and six stories", async () => {
       tab.click();
       check(d.querySelector("#pricepic"));
     }
-    assert.equal(names.size, 29);
+    assert.equal(names.size, 22);
     assert.equal(d.querySelectorAll('[data-page="1"] .photograph').length, 0);
     const titles = new Set();
     for (const b of d.querySelectorAll(".s3 .reveal")) {

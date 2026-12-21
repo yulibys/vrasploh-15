@@ -1,7 +1,6 @@
 import { intro } from "./lib/intro";
 import {
   offers,
-  reviews,
   thoughts,
   crew,
   budgets13 as personalBudgets,
@@ -24,33 +23,7 @@ let mode = 0,
 function origin(s) {
   return s.offsetTop;
 }
-function progress() {
-  if (!sc || reduced.matches) return;
-  let y = sc.scrollTop,
-    h = sc.clientHeight;
-  let active = sections.find(
-    (v) => v.offsetTop + v.offsetHeight > y + h * 0.35,
-  );
-  for (let v of sections)
-    v.querySelector(".guide").classList.toggle("on", active === v);
-  if (!mode) {
-    for (let j of []) {
-      const n = sections[j];
-      n.style.setProperty(
-        "--spin9",
-        Math.max(
-          0,
-          Math.min(180, ((y - n.offsetTop + (j ? h * 0.65 : 0)) / h) * 200),
-        ) + "deg",
-      );
-    }
-    sections[0].style.setProperty("--travel", Math.min(1, (y / h) * 1.6));
-    return;
-  }
-}
 function mark() {
-  motion();
-  progress();
   if (!sc) return;
   let at =
     sc.scrollTop +
@@ -60,19 +33,9 @@ function mark() {
     );
   const j = sections.reduce((v, s, i) => (origin(s) <= at ? i : v), 0);
   const target = (
-    mode ? [0, 1, 2, 3, 4, 5, 6, 6, 6] : [0, 1, 1, 3, 3, 5, 6, 7, 8, 8, 8]
+    mode ? [0, 1, 2, 3, 4, 5, 6, 6, 6] : [0, 1, 3, 5, 6, 7, 8, 8, 8]
   )[j];
   const item = menu.find((b) => +b.dataset.go === target) || menu[0];
-  const point = page.querySelector(".needle");
-  if (point.dataset.current !== String(target)) {
-    point.dataset.current = String(target);
-    point.classList.remove("land14");
-    requestAnimationFrame(() => point.classList.add("land14"));
-  }
-  point.style.left =
-    item.offsetLeft +
-    (item.classList.contains("navlink") ? 0 : item.offsetWidth / 2) +
-    "px";
   for (let b of menu)
     b === item
       ? b.setAttribute("aria-current", "location")
@@ -84,7 +47,7 @@ function go(i) {
     top: i
       ? Math.max(
           0,
-          origin(sections[i]) - page.querySelector("nav").offsetHeight,
+          origin(mode ? sections[i] : page.querySelector(".s" + i)) - page.querySelector("nav").offsetHeight,
         )
       : 0,
     behavior: reduced.matches ? "auto" : "smooth",
@@ -130,6 +93,12 @@ addEventListener("resize", () => {
   collapse();
 });
 for (let b of all("[data-go]")) b.onclick = () => go(+b.dataset.go);
+for (const link of all("[data-camera]")) {
+  link.addEventListener("click", () => {
+    const question = document.querySelector('[aria-controls="a0-3"]');
+    if (question.getAttribute("aria-expanded") !== "true") question.click();
+  });
+}
 for (let b of all("[data-swap]"))
   b.onclick = () => {
     route(1 - mode);
@@ -163,7 +132,6 @@ function choose(i, mirror = true) {
   for (let b of all(".tab")) {
     let on = i === +b.dataset.tab;
     b.setAttribute("aria-pressed", on);
-    if (on) $(".pointer").style.left = [14.35, 38.13, 61.91, 85.65][i] + "%";
   }
   setBudget(i);
   let box = $("#offer");
@@ -238,76 +206,7 @@ for (let b of all(".btn")) {
   });
 }
 
-const review = $(".s4"),
-  stage = $(".stage"),
-  slides = all(".stage .pic"),
-  arrow = $(".reviewnav"),
-  counter = $(".reviewnav output");
-let current = -1,
-  previousScroll = 0,
-  turn = 0;
-function renderReview(i) {
-  i = (i + 3) % 3;
-  if (i === current) return;
-  current = i;
-  slides.forEach((s, j) => {
-    const slot = ((j - i + 4) % 3) - 1;
-    const prior = Number(s.style.getPropertyValue("--slot") || 0);
-    if (Math.abs(prior - slot) > 1) {
-      s.style.transition = "none";
-      s.style.opacity = "0";
-      s.style.setProperty("--slot", slot);
-      void s.offsetWidth;
-      s.style.transition = "";
-      s.style.opacity = "";
-    }
-    s.style.setProperty("--slot", slot);
-    s.toggleAttribute("data-active", !slot);
 
-    s.dataset.no = "0" + (j + 1);
-    s.onclick = () => jumpReview(j);
-  });
-  [".t4", ".t3", ".t5"].forEach((q, j) => {
-    let n = stage.querySelector(q);
-    n.textContent = reviews[i][j];
-    if (!reduced.matches)
-      n.animate(
-        [
-          { opacity: 0, translate: "0 .55rem" },
-          { opacity: 1, translate: "0 0" },
-        ],
-        { duration: 480, easing: "ease-out" },
-      );
-  });
-  counter.textContent = "0" + (i + 1) + " / 03";
-  counter.setAttribute("aria-label", reviews[i].join(" "));
-}
-function jumpReview(i) {
-  i = (i + 3) % 3;
-  const space = review.offsetHeight - stage.offsetHeight;
-  if (space > 10)
-    sc.scrollTop =
-      review.offsetTop -
-      page.querySelector("nav").offsetHeight +
-      space * [0.08, 0.5, 0.92][i];
-  renderReview(i);
-}
-arrow.firstElementChild.onclick = () => jumpReview(current - 1);
-arrow.lastElementChild.onclick = () => jumpReview(current + 1);
-let touch;
-stage.addEventListener("touchstart", (e) => (touch = e.touches[0].clientX), {
-  passive: true,
-});
-stage.addEventListener(
-  "touchend",
-  (e) => {
-    let dx = e.changedTouches[0].clientX - touch;
-    if (Math.abs(dx) > 50) jumpReview(current - Math.sign(dx));
-  },
-  { passive: true },
-);
-
-const idleRails = [];
 
 const budget13 = $(".budget13"),
   options13 = all(".budget13 button"),
@@ -406,7 +305,7 @@ const sectionObserver = new IntersectionObserver(
         );
         if (
           s.matches(
-            '.s1,.s3,.c1,.c2,.c3,.c4,.form,[aria-label="Вопросы"],[aria-label="Бюджет постановки"],[aria-label="Команда"],.s9',
+            '.s1,.s3,.c1,.c2,.c3,.c4,.form,[aria-label="Вопросы"],[aria-label="Цена постановки"],[aria-label="Команда"],.s9',
           )
         ) {
           const svg = s.querySelector("svg.grid"),
@@ -433,26 +332,8 @@ const sectionObserver = new IntersectionObserver(
               fill: "forwards",
             },
           );
-          const edge = document.createElement("i");
-          edge.className = "edge12";
-          edge.style.top = start + "px";
-          s.appendChild(edge);
-          edge.animate(
-            [
-              { transform: "translateY(0)", opacity: 0 },
-              { opacity: 1, offset: 0.12 },
-              { opacity: 1, offset: 0.78 },
-              { transform: "translateY(" + (stop - start) + "px)", opacity: 0 },
-            ],
-            {
-              duration: 1160,
-              easing: "cubic-bezier(.35,.03,.19,1)",
-              fill: "forwards",
-            },
-          );
           const clear = () => {
             sheet.remove();
-            edge.remove();
           };
           anim.onfinish = clear;
           anim.oncancel = clear;
@@ -480,59 +361,11 @@ for (let s of all("section")) {
   if (rail) {
     rail.removeAttribute("pathLength");
     rail.setAttribute("class", "single12");
-    const dot = document.createElementNS(g.namespaceURI, "circle");
-    dot.setAttribute("cy", y);
-    dot.setAttribute("r", 3.1);
-    dot.setAttribute("class", "marker12");
-    g.appendChild(dot);
   }
   s.dataset.rail = y;
-  if (rail) {
-    const pivot = document.createElementNS(g.namespaceURI, "path");
-    pivot.setAttribute("class", "pivot13");
-    pivot.setAttribute("d", "M739 " + y + "h34");
-    g.appendChild(pivot);
-  }
   if (!s.matches(".s0,.c0,.foot")) sectionObserver.observe(s);
-  idleRails.push([s, g, rail, y]);
-}
-let lastQuiet;
-function quietSection() {
-  if (!sc || reduced.matches) return;
-  let near = null,
-    dist = Infinity;
-  for (let [s, g, t, y] of idleRails) {
-    if (!page.contains(s)) continue;
-    const b = g.getBoundingClientRect();
-    if (!b.height || b.bottom < 70 || b.top > innerHeight) continue;
-    const yy = b.top + (y * b.height) / g.viewBox.baseVal.height;
-    const d = Math.abs(yy - innerHeight * 0.28) + (yy < 55 ? innerHeight : 0);
-    if (d < dist) {
-      near = s;
-      dist = d;
-    }
-  }
-  if (near !== lastQuiet) {
-    lastQuiet?.classList.remove("listening");
-    near?.classList.add("listening");
-    lastQuiet = near;
-  }
-}
 
-function motion() {
-  quietSection();
-
-  if (!sc || reduced.matches) return;
-  let y = sc.scrollTop;
-  page.style.setProperty("--flow", ((-y * 0.23) % 56) + "px");
-  if (mode) return;
-  let space = review.offsetHeight - stage.offsetHeight;
-  if (space < 10) return;
-  let amount =
-    (y - review.offsetTop + page.querySelector("nav").offsetHeight) / space;
-  renderReview(amount < 0.3 ? 0 : amount < 0.7 ? 1 : 2);
 }
-
 crew.forEach((n, j) => {
   let t = $(".s6 .t" + (3 + j * 2)),
     age = $(".s6 .t" + (4 + j * 2)),
@@ -571,7 +404,7 @@ for (let form of all(".form")) {
 }
 mountGallery();
 bindOrders();
-renderReview(0);
+
 
 const glue8 = (s) =>
   s.replace(

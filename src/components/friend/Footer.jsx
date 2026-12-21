@@ -85,7 +85,7 @@ export function Footer() {
       </button>
       <button
         className="text t4  link"
-        data-go="2"
+        data-camera="" data-go="7"
         style={{
           left: "4.36508%",
           top: "calc(var(--u)*220)",
@@ -97,7 +97,7 @@ export function Footer() {
           textAlign: "left",
         }}
       >
-        Принципы работы
+        Съёмка и согласие
       </button>
       <button
         className="text t5  link"
@@ -164,7 +164,7 @@ export function Footer() {
       </button>
       <button
         className="text t9  link"
-        data-go="4"
+        data-go="5"
         style={{
           left: "28.10847%",
           top: "calc(var(--u)*277)",
@@ -176,7 +176,7 @@ export function Footer() {
           textAlign: "left",
         }}
       >
-        Отзывы участников
+        Цена постановки
       </button>
       <div
         className="text t10  dim"
@@ -211,7 +211,7 @@ export function Footer() {
       </button>
       <button
         className="text t12  link"
-        data-go="5"
+        data-go="8"
         style={{
           left: "51.91799%",
           top: "calc(var(--u)*220)",
@@ -223,7 +223,7 @@ export function Footer() {
           textAlign: "left",
         }}
       >
-        Бюджет постановки
+        Условия беседы
       </button>
       <button
         className="text t13  link"

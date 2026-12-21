@@ -17,7 +17,7 @@ export function bindOrders() {
       button.disabled = true;
       status.textContent = "Отправляем…";
       try {
-        if (location.protocol === "file:" || !window.ordersEnabled) {
+        if (location.protocol === "file:") {
           status.textContent = "Демо. Отправка пока не подключена.";
           return;
         }
@@ -37,7 +37,7 @@ export function bindOrders() {
           status.textContent = "Подождите пару секунд и повторите.";
           return;
         }
-        if (!response.ok) throw Error();
+        if (response.status !== 204) throw Error();
         status.textContent = "Заявка отправлена. Мы свяжемся с вами.";
         form.querySelectorAll(".field").forEach((field) => (field.value = ""));
       } catch {

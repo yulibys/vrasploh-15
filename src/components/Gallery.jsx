@@ -2,9 +2,15 @@ import { mountPanorama } from "../lib/panorama";
 import React, { useState, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
-import { cases, caseOrder } from "../lib/content";
+import { cases, reviews } from "../lib/content";
 
-const hero = ["doorway", "interview", "glove-door", "restaurant"];
+
+const reactions = [
+  ...reviews.map(([, quote, author]) => [quote, author]),
+  ["Я попросила принести лимон отдельно. Они оба записали это в блокноты.", "Даша"],
+  ["В какой-то момент я уже сам следил, чтобы никто не оказался первым.", "Саша"],
+  ["Я нарочно вернулась на две страницы. Хотела услышать, как они будут листать обратно.", "Алёна"],
+];
 const photos = ["tour", "recorders", "rehearsal", "chefs", "queue", "library"];
 const budgets = ["encounter", "keys", "stage", "route"];
 const teams = ["ilya", "anton", "vera", "pavel", "anna", "lev", "mark", "nina"];
@@ -29,16 +35,17 @@ function Gallery() {
     const page = document.querySelector('[data-page="0"]');
     const fill = (selector, list) =>
       page.querySelectorAll(selector).forEach((el, i) => photo(el, list[i]));
-    fill(".s2 .pic", ["principles"]);
-    fill(".stage .pic", ["review-tour", "review-interview", "review-theatre"]);
+
+
     fill(".s6 .pic", teams);
     fill(".s10 .pic", ["key", "spoon", "glove"]);
-    page.querySelectorAll(".s0 .pic,.s3 .pic").forEach((el, i) => {
-      const id = i < 4 ? i : caseOrder[i - 4];
+    photo(page.querySelector(".s0 .p3"), "restaurant");
+    page.querySelectorAll(".s3 .pic").forEach((el, i) => {
+      const id = i;
       const b = document.createElement("button");
       b.className = el.className + " reveal";
       b.style.cssText = el.style.cssText;
-      photo(b, i < 4 ? hero[i] : photos[id]);
+      photo(b, photos[id]);
       b.append(document.createElement("span"));
       b.firstChild.textContent = "Подробнее";
       b.setAttribute("aria-label", "Подробнее — " + cases[id][0]);
@@ -50,14 +57,8 @@ function Gallery() {
       };
       el.replaceWith(b);
     });
-    caseOrder.forEach((v, j) => {
-      const label = page.querySelector(".s3 .t" + j);
-      label.classList.add("storyname");
-      label.textContent = "0" + (v + 1) + "  " + cases[v][0];
-    });
     const stopRestaurant = mountPanorama(page.querySelector(".s0 .p3"));
-    const stopDoor = mountPanorama(page.querySelector(".s0 .p2"), window.gloveDoorSource || "/video/glove-door.mp4");
-    return () => { stopRestaurant(); stopDoor(); };
+    return stopRestaurant;
   }, []);
   return (
     <dialog
@@ -95,7 +96,8 @@ function Gallery() {
         <h2 id="caseTitle">{title}</h2>
         <p><strong>Завязка</strong><br />{first}</p>
         <p><strong>Развитие сцены</strong><br />{second}</p>
-        <p className="case-note">Пример сценария. Для вашего друга придумаем отдельную историю.</p>
+        <blockquote>«{reactions[active][0]}»<cite>{reactions[active][1]}</cite></blockquote>
+        <p className="case-note">Сценарий и реплика участника вымышлены.</p>
       </article>
       <footer>
         <button onClick={() => move(-1)}>← Назад</button>

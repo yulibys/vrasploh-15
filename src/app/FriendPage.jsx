@@ -1,9 +1,7 @@
 import { Header } from "../components/friend/Header";
 import { Hero } from "../components/friend/Hero";
 import { HowItWorks } from "../components/friend/HowItWorks";
-import { Principles } from "../components/friend/Principles";
 import { Cases } from "../components/friend/Cases";
-import { Reviews } from "../components/friend/Reviews";
 import { Pricing } from "../components/friend/Pricing";
 import { Team } from "../components/friend/Team";
 import { Faq } from "../components/friend/Faq";
@@ -18,9 +16,7 @@ export function FriendPage() {
         <main>
           <Hero />
           <HowItWorks />
-          <Principles />
           <Cases />
-          <Reviews />
           <Pricing />
           <Team />
           <Faq />

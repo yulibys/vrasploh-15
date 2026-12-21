@@ -80,7 +80,7 @@ export function Reviews() {
             textAlign: "left",
           }}
         >
-          Отзывы
+          Реплики
         </div>
         <div
           className="text t2  medium title"
@@ -95,7 +95,7 @@ export function Reviews() {
             textAlign: "left",
           }}
         >
-          участников
+          героев
         </div>
         <div
           className="text t3  dim"

@@ -2,7 +2,7 @@ export function Pricing() {
   return (
     <section
       className="s5"
-      aria-label="Бюджет постановки"
+      aria-label="Цена постановки"
       style={{ height: "calc(var(--u)*692)" }}
     >
       <svg
@@ -35,7 +35,7 @@ export function Pricing() {
           textAlign: "left",
         }}
       >
-        Бюджет
+        Цена
       </div>
       <div
         className="text t1  medium title"
@@ -81,7 +81,7 @@ export function Pricing() {
           textAlign: "left",
         }}
       >
-        Сравните, что входит в каждую сумму
+        Актёры, аренда и декорации меняют цену.
       </div>
       <div
         className="text t4 "
@@ -109,7 +109,7 @@ export function Pricing() {
           fontSize: "1.1875rem",
         }}
       >
-        Обсудить бюджет
+        Обсудить цену
       </button>
       <button
         className="tab"
