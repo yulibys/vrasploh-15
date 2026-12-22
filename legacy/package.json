@@ -1,0 +1,23 @@
+{
+  "name": "vrasploh",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "bot": "node connect.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "vite": "6.4.3"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

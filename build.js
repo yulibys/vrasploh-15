@@ -12,8 +12,9 @@ cpSync("public", "dist", {
   filter: (p) => !p.endsWith("FILES.txt") && !p.endsWith(".DS_Store"),
 });
 const art = (n) => read("public/art/" + n + ".svg", "utf8");
-const video = existsSync("public/video/hero.mp4");
+
 for (const personal of [false, true]) {
+  const video = JSON.stringify(["hero.mp4", personal ? "glove-door.mp4" : "restaurant.mp4"].find(n => existsSync("public/video/"+n)) || false);
   const title = personal ? "Розыгрыш для себя" : "Бюро ситуативного юмора";
   write(
     "dist/" + (personal ? "self" : "index") + ".html",

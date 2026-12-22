@@ -69,10 +69,32 @@ const links = (obj) =>
     .join("");
 const icon = (n, c = "") =>
   `<img class="icon ${c}" src="art/${n}.svg" alt="" draggable="false">`;
-const photo = (n) =>
-  !photos.includes(n + ".webp")
+const originals = {
+  "secret": "glove-door",
+  "team-01": "ilya",
+  "team-02": "anton",
+  "team-03": "vera",
+  "team-04": "pavel",
+  "team-05": "anna",
+  "team-06": "lev",
+  "team-07": "mark",
+  "team-08": "nina",
+  "review-01": "review-tour",
+  "review-02": "review-theatre",
+  "review-03": "review-interview",
+  "case-01": "encounter",
+  "case-02": "interview",
+  "case-03": "rehearsal",
+  "case-04": "restaurant",
+  "case-05": "queue",
+  "case-06": "keys"
+};
+const photo = (name) => {
+  const n = photos.includes(name + ".webp") ? name : originals[name] || name;
+  return !photos.includes(n + ".webp")
     ? '<span class="photo"></span>'
     : `<span class="photo"><img alt="" loading="lazy" src="photos/${n}.webp" onerror="this.remove()"></span>`;
+};
 const cta = (href = "#order", label = "Записаться на беседу") =>
   `<${href ? 'a href="' + href + '"' : 'button type="submit"'} class="cta"><span>${label}</span><i aria-hidden="true"></i></${href ? "a" : "button"}>`;
 const line = (path, w = 1440, h = 900) =>
@@ -102,7 +124,7 @@ const stack = pile
 $("#site").innerHTML = `
 <header><a class="brand" href="#top" aria-label="Врасплох, наверх">${introMark}${icon("word")}</a><nav>${links(nav)}</nav><div class="dock"></div><button class="menu" aria-expanded="false">Меню</button></header>
 <main><section id="top">
-${hasVideo ? '<video muted autoplay loop playsinline preload="metadata" src="video/hero.mp4"></video>' : ""}
+${hasVideo ? `<video muted autoplay loop playsinline preload="metadata" src="video/${hasVideo}"></video>` : ""}
 <div class="hero"><p>${personal ? "Розыгрыш для себя" : "Бюро ситуативного юмора"}</p>
 <h1 aria-label="Врасплох">${$("#letters").innerHTML}
 <b class="circle mint"></b><b class="circle pink"></b><b class="circle orange"></b><b class="eyes"></b>

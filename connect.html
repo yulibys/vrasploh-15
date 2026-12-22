@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Врасплох · Telegram</title>
+  <style>
+    body {
+      background: #f8f6f1;
+      color: #232220;
+      max-width: 620px;
+      margin: 10vh auto;
+      padding: 24px;
+      font: 16px/1.55 system-ui;
+    }
+    header {
+      font: 18px monospace;
+      border-bottom: 1px dashed;
+      padding-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 47px);
+      line-height: 1.04;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+    }
+    input,
+    button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 16px;
+      font: inherit;
+      border: 1px solid #444;
+      background: transparent;
+      margin: 8px 0;
+    }
+    button {
+      background: #762639;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #252422;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    a {
+      color: #762639;
+    }
+    small {
+      color: #555;
+    }
+    #status {
+      color: #762639;
+    }
+  </style>
+  <header>ВРАСПЛОХ　·　TELEGRAM</header>
+  <h1>Заявки в личном чате</h1>
+  <section id="one">
+    <p>
+      Создай своего бота в
+      <a href="https://t.me/BotFather" target="_blank" rel="noreferrer"
+        >@BotFather</a
+      >. Скопируй его API Token и вставь сюда.
+    </p>
+    <label
+      >Токен бота<input
+        id="secret"
+        type="password"
+        autocomplete="off"
+        spellcheck="false" /></label
+    ><button id="check">Проверить бота</button>
+    <small
+      >Токен проверяется через Telegram и сохраняется в локальном .env после
+      привязки. Не отправляй его в переписку.</small
+    >
+  </section>
+  <section id="two" hidden>
+    <p>
+      Открой <a id="link" target="_blank" rel="noreferrer"></a> и нажми
+      <b>Start / Запустить</b> со своего аккаунта. Ссылка личная, действует
+      десять минут. Не пересылай её.
+    </p>
+    <p>Сюда будут приходить контакты и ответы из обеих форм.</p>
+    <button id="confirm">Я нажала Start · подключить заявки</button>
+  </section>
+  <p role="status" id="status"></p>
+  <a id="site" hidden href="http://127.0.0.1:8935/"
+    >Открыть сайт с подключёнными формами →</a
+  >
+  <script>
+    const el = (id) => document.getElementById(id);
+    let nonce;
+    async function post(path, payload) {
+      el("status").textContent = "Проверяю…";
+      const button = el(path === "connect" ? "check" : "confirm");
+      button.disabled = true;
+      try {
+        const r = await fetch("/" + path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const d = await r.json();
+        el("status").textContent = d.error || "";
+        if (d.nonce) {
+          nonce = d.nonce;
+          el("one").hidden = true;
+          el("two").hidden = false;
+          el("link").href = "https://t.me/" + d.username + "?start=" + nonce;
+          el("link").textContent = "@" + d.username;
+        }
+        if (d.ok) {
+          el("two").hidden = true;
+          el("status").textContent =
+            "Чат подключён. Отправь пробную заявку с сайта.";
+          el("site").hidden = false;
+        }
+      } catch {
+        el("status").textContent =
+          "Локальный сервер недоступен. Перезапусти подключение.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+    el("check").onclick = () => {
+      post("connect", { token: el("secret").value.trim() });
+      el("secret").value = "";
+    };
+    el("confirm").onclick = () => post("confirm", { nonce });
+  </script>
+</html>
