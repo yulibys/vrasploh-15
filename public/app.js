@@ -96,7 +96,7 @@ const names = [
 const stack = pile
   .map(
     (num, i) =>
-      `<div>${Array.from({ length: num }, (_, j) => `<span style="--delay:${(num - j - 1) * 0.14 + ((i * 7) % 13) * 0.038}s">${icon(names[(i * 3 + j * 5) % 11])}</span>`).join("")}</div>`,
+      `<div>${Array.from({ length: num }, (_, j) => `<span style="--delay:${(num - j - 1) * 0.32 + ((i * 7) % 13) * 0.057}s">${icon(names[(i * 3 + j * 5) % 11])}</span>`).join("")}</div>`,
   )
   .join("");
 $("#site").innerHTML = `
@@ -145,6 +145,18 @@ ${cta("")}<output role="status"></output></form></section>
 <div class="columns"><div><small>О бюро</small>${links(personal ? { how: "Как это устроено", rules: "Что останется в тайне" } : { how: "Как это устроено", rules: "Принципы", team: "Команда" })}</div><div><small>Постановки</small>${links(personal ? { "index.html": "Для друга", "index.html#works": "Примеры", "index.html#reviews": "Отзывы" } : { "self.html": "Для себя", works: "Примеры", reviews: "Отзывы" })}</div><div><small>Беседа</small>${links({ price: "Стоимость", faq: "Вопросы", order: "Записаться на беседу" })}</div></div>
 <div class="pile">${stack}</div>${icon("word", "signature")}</footer>
 <dialog aria-labelledby="caseTitle"></dialog>`;
+function bindWords(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const t = walker.currentNode;
+    if (t.parentElement.closest("svg,script,style")) continue;
+    t.data = t.data.replace(
+      /(^|[\s«(—])(и|а|в|во|на|под|у|к|ко|из|от|с|со|об|о|без|до|за|для|по|не|но|над|при|про|что|как|я|то|же|или|бы|вы|мы|всё|это)[ \n]+/giu,
+      "$1$2 ",
+    );
+  }
+}
+bindWords($("#site"));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const header = $("header"),
   seat = $(".seat"),
@@ -160,8 +172,20 @@ $("nav").onclick = () => menu(false);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") menu(false);
 });
+let pivot = 0;
 function sticky() {
-  const scrolled = scrollY > 45;
+  const y = Math.max(
+    0,
+    Math.min(scrollY, document.documentElement.scrollHeight - innerHeight),
+  );
+  if (y <= 10 || y < pivot - 7) {
+    header.classList.remove("away");
+    pivot = y;
+  } else if (y > pivot + 10) {
+    header.classList.add("away");
+    pivot = y;
+  }
+  const scrolled = y > 10;
   header.classList.toggle("solid", scrolled);
   const inlineVisible = all("#how .cta,#price .cta").some((n) => {
     const box = n.getBoundingClientRect();
@@ -199,19 +223,31 @@ all(
   "section,footer,.pile,.rate,.case,.steps article,.crew button,.panel",
 ).forEach((n) => watch.observe(n));
 const intro = async () => {
-  if (reduced || location.hash || scrollY) return;
+  if (reduced || (location.hash && location.hash !== "#top")) return;
+  const reload =
+    performance.getEntriesByType("navigation")[0]?.type === "reload";
+  if (reload) {
+    history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "instant" });
+    sticky();
+  }
+  if (scrollY) return;
   try {
-    if (sessionStorage.vrasploh) return;
+    if (!reload && sessionStorage.vrasploh) return;
     sessionStorage.vrasploh = "1";
   } catch {}
   const overlay = document.createElement("button");
   overlay.className = "intro";
   overlay.setAttribute("aria-label", "Пропустить заставку");
-  overlay.innerHTML = `<div>${introMark}${icon("word")}</div><span>Бюро ситуативного юмора</span>`;
+  overlay.innerHTML = `<div>${introMark}${icon("word")}</div>`;
+  document.body.classList.add("landing");
   document.body.append(overlay);
   let done = false;
   const stop = () => {
+    if (done) return;
     done = true;
+    document.body.classList.remove("landing");
+    if (reload) history.scrollRestoration = "auto";
     overlay.remove();
     removeEventListener("scroll", stop);
     removeEventListener("keydown", stop);
@@ -224,7 +260,7 @@ const intro = async () => {
   if (done) return;
   const from = overlay.firstElementChild.getBoundingClientRect(),
     to = $(".brand").getBoundingClientRect();
-  overlay.firstElementChild.animate(
+  const flight = overlay.firstElementChild.animate(
     [
       { transform: "none" },
       {
@@ -244,7 +280,7 @@ const intro = async () => {
       { delay: 200 + i * 48, duration: 540, fill: "backwards" },
     ),
   );
-  setTimeout(stop, 730);
+  flight.finished.then(stop, stop);
 };
 intro();
 if (reduced) $("video")?.pause();
@@ -254,6 +290,7 @@ function openCase(i) {
   modal.innerHTML = `<button class="close" aria-label="Закрыть">×</button><div>${photo("case-0" + (i + 1))}</div><article><small>0${i + 1}  /  ${where}</small><h2 id="caseTitle">${name}</h2><p>${start}</p><p>${end}</p>${cta("#order", "Обсудить похожую идею")}</article>`;
   modal.querySelector(".close").onclick = () => modal.close();
   modal.querySelector("a").onclick = () => modal.close();
+  bindWords(modal);
   modal.showModal();
 }
 modal.onclick = (e) => {
@@ -387,10 +424,23 @@ all(".line").forEach((svg) => {
       height = svg.clientHeight;
     if (!width || !height) return;
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
-    const shape =
+    let shape =
       w === 100 && svg.closest(".hero") && innerWidth <= 760
         ? "M95 0 V52 Q95 64 87 64 H12 Q2.5 64 2.5 76 V100"
         : raw;
+    if (svg.closest(".hero")) {
+      const dot = $(".pitch .icon").getBoundingClientRect();
+      const x =
+        ((dot.left +
+          (dot.width * 33.0747) / 67 -
+          svg.getBoundingClientRect().left) *
+          100) /
+        width;
+      shape = shape
+        .replace(/^M[\d.]+/, "M" + x)
+        .replace("Q87.2 ", "Q" + x + " ")
+        .replace("Q95 ", "Q" + x + " ");
+    }
     path.setAttribute(
       "d",
       shape.replace(/[MLQHVT][^MLQHVT]*/g, (seg) => {
@@ -410,6 +460,7 @@ all(".line").forEach((svg) => {
       }),
     );
   };
+  if (svg.closest(".hero")) svg.addEventListener("align", draw);
   new ResizeObserver(draw).observe(svg);
   draw();
 });
@@ -417,10 +468,14 @@ const cover = $(".hero");
 function alignHero() {
   const path = cover.querySelector(".line"),
     mark = $(".pitch .icon").getBoundingClientRect();
-  const y = mark.top + 0.8 * mark.height;
+  const y = mark.top + (53.5825 / 67) * mark.height;
   path.style.top = y - cover.getBoundingClientRect().top + "px";
   path.style.height = $("#top").getBoundingClientRect().bottom - y + 1 + "px";
+  path.dispatchEvent(new Event("align"));
 }
-new ResizeObserver(alignHero).observe($("#top"));
+const heroObserver = new ResizeObserver(alignHero);
+for (const node of [$("#top"), cover, $(".pitch"), $(".pitch .icon")])
+  heroObserver.observe(node);
+addEventListener("resize", alignHero);
 document.fonts.ready.then(alignHero);
 alignHero();

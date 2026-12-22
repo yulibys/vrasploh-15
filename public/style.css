@@ -948,7 +948,7 @@ footer .cta {
   transform: translateY(-28vw);
 }
 .pile.seen span {
-  animation: land 0.95s var(--delay) both;
+  animation: land 1.65s var(--delay) both;
 }
 .pile .icon {
   width: 5.38vw;
@@ -1023,17 +1023,11 @@ dialog p {
   width: 75%;
   animation: unfold 0.55s 0.78s both;
 }
-.intro span {
-  position: absolute;
-  top: calc(50% + min(7vw, 94px));
-  animation: rise 0.4s 1.08s both;
-}
+
 .intro.exit {
   background: transparent;
 }
-.intro.exit span {
-  display: none;
-}
+
 @keyframes blink {
   0%,
   48%,
@@ -1086,29 +1080,50 @@ dialog p {
 @keyframes land {
   0% {
     opacity: 0;
-    transform: translateY(-26vw) rotate(45deg);
+    transform: translateY(-28vw) rotate(65deg);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.94, 0.62);
   }
-  55%,
-  82%,
-  100% {
+  41% {
     opacity: 1;
-    transform: none;
+    transform: translateY(3%) scale(1.09, 0.88);
+    animation-timing-function: ease-out;
+  }
+  55% {
+    transform: translateY(-70%) rotate(-12deg);
+    animation-timing-function: ease-in;
   }
   68% {
-    transform: translateY(-2vw) rotate(-8deg);
+    transform: scale(1.05, 0.94);
+    animation-timing-function: ease-out;
   }
-  91% {
-    transform: translateY(-0.55vw);
+  78% {
+    transform: translateY(-26%) rotate(6deg);
+    animation-timing-function: ease-in;
+  }
+  87% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  94% {
+    transform: translateY(-7%) rotate(-2deg);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
   }
 }
 @keyframes drift {
-  from {
-    translate: -2px -4px;
-    rotate: -3deg;
+  0% {
+    translate: -8% -14%;
+    rotate: -5deg;
   }
-  to {
-    translate: 3px 5px;
-    rotate: 4deg;
+  45% {
+    translate: 11% -3%;
+    rotate: 3deg;
+  }
+  100% {
+    translate: -3% 15%;
+    rotate: 7deg;
   }
 }
 @keyframes hop {
@@ -1619,9 +1634,6 @@ h1 .icon,
   .intro div {
     width: 78vw;
   }
-  .intro span {
-    top: calc(50% + 11vw);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1713,5 +1725,227 @@ h1 .icon,
   }
   .hero > .icon:nth-of-type(3) {
     top: 113%;
+  }
+}
+
+:root {
+  --h: clamp(3.4rem, 5vw, 4.2rem);
+}
+header {
+  top: 0.48rem;
+  left: var(--pad);
+  right: var(--pad);
+  height: var(--h);
+  padding-inline: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.7, 0.2, 1),
+    background 0.25s,
+    padding 0.3s;
+  border-radius: clamp(1rem, 2vw, 2rem);
+  font-size: clamp(0.85rem, 1.22vw, 1rem);
+}
+header.solid,
+header.open {
+  padding-inline: 1.15rem;
+}
+header.away:not(.open):not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+}
+header .cta {
+  font-size: 0.84rem;
+  gap: 1rem;
+}
+.brand {
+  width: clamp(8.5rem, 14vw, 12rem);
+}
+.brand svg,
+.intro div svg {
+  width: 17%;
+  min-width: 0;
+}
+.brand {
+  justify-content: space-between;
+  gap: 0;
+}
+.landing .brand {
+  visibility: hidden;
+}
+.landing header {
+  transition: none;
+}
+.intro div {
+  align-items: center;
+}
+.intro.exit {
+  background: transparent;
+}
+.crew em {
+  font-size: clamp(0.86rem, 1.22vw, 1.08rem);
+  line-height: 1.23;
+  padding: 1.45rem;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+p,
+h3,
+.crew em,
+.story > span:last-child {
+  text-wrap: balance;
+}
+.review:nth-child(2)[aria-expanded="false"] .icon {
+  filter: brightness(0.16);
+}
+.review .icon {
+  transition: filter 0.32s;
+}
+input:not([type="radio"]):focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+form > label:focus-within {
+  box-shadow: 0 1px var(--ink);
+}
+fieldset input:focus-visible + span {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid currentColor;
+}
+@keyframes along {
+  0%,
+  100% {
+    translate: -18% 0;
+  }
+  42% {
+    translate: 18% 0;
+  }
+  56% {
+    translate: 20% -24%;
+    rotate: 7deg;
+  }
+  70% {
+    translate: 14% 0;
+  }
+}
+@keyframes slideY {
+  from {
+    margin-top: -1.6rem;
+  }
+  to {
+    margin-top: 1.6rem;
+  }
+}
+@keyframes slideX {
+  from {
+    margin-left: -1.35rem;
+  }
+  to {
+    margin-left: 1.35rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .steps article.seen .icon {
+    animation:
+      hop 0.85s 0.25s,
+      along 5.2s 1.1s infinite ease-in-out;
+  }
+  .steps article:nth-child(2).seen .icon {
+    animation-delay: 0.45s, 1.7s;
+  }
+  .steps article:nth-child(3).seen .icon {
+    animation-delay: 0.65s, 2.1s;
+  }
+  .left,
+  .right,
+  #rules.seen .right {
+    animation: slideY 3.3s infinite alternate ease-in-out;
+  }
+  .bottom {
+    animation: slideX 3.8s infinite alternate ease-in-out;
+  }
+  .float img,
+  .maze img {
+    animation-duration: 3.85s;
+  }
+  .maze img {
+    animation-name: softFloat;
+  }
+}
+@keyframes softFloat {
+  from {
+    translate: -4% -9%;
+    rotate: -3deg;
+  }
+  to {
+    translate: 5% 10%;
+    rotate: 4deg;
+  }
+}
+@media (max-width: 1050px) {
+  header {
+    left: 3vw;
+    right: 3vw;
+  }
+  nav {
+    gap: 1.2vw;
+    font-size: 0.81rem;
+  }
+  .brand {
+    width: 8rem;
+  }
+}
+@media (max-width: 880px) {
+  .open nav {
+    top: calc(100% - 1px);
+    border-radius: 1rem;
+    margin-top: 0.25rem;
+  }
+  .menu {
+    margin-left: 0.7rem;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --h: 3.3rem;
+  }
+  header.solid,
+  header.open {
+    padding-inline: 0.75rem;
+  }
+  header:has(.dock:not(:empty)) .brand svg {
+    width: 30px;
+  }
+  .crew em {
+    padding: 0.75rem;
+    font-size: 0.88rem;
+  }
+  .hero .icon:not(.pitch .icon) {
+    animation-duration: 4s;
+  }
+  .steps article.seen .icon {
+    animation-name: hop, alongMobile;
+  }
+  .bottom {
+    animation-name: slideY;
+  }
+}
+@keyframes alongMobile {
+  0%,
+  100% {
+    translate: 0 -16%;
+  }
+  50% {
+    translate: 0 18%;
+    rotate: 7deg;
+  }
+}
+@media (max-width: 380px) {
+  header .cta {
+    font-size: 0.75rem;
+    padding: 6px 9px;
   }
 }
