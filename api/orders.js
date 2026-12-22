@@ -21,7 +21,9 @@ export default async function orders(req, res) {
   nextSend.set(ip, now + 1500);
   try {
     await callTelegram(token, "sendMessage", {
-      chat_id: chat, text, link_preview_options: { is_disabled: true },
+      chat_id: chat,
+      text,
+      link_preview_options: { is_disabled: true },
     });
     return end(204);
   } catch {

@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/self", "destination": "/self.html", "permanent": false }
+  ]
+}
