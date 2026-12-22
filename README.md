@@ -19,4 +19,4 @@ npm test — тесты. npm run build пересоздаёт dist из public. 
 
 Тексты макета — public/data.js. В public/app.js находятся projects (черновики подробных историй), formats, prices и descriptions. Проверьте истории, отзывы, команду и суммы перед публикацией. Оформление и адаптивы — public/style.css. Графика — public/art. Лицензия Onest — public/OFL.txt.
 
-Исходные фото и видео подставляются автоматически, пока нет замен. Соответствия указаны в originals в public/app.js. Папка legacy содержит зависимости и тест прежней React-версии.
+Старые материалы сохранены в legacy/media вне сборки. Новые фото — public/photos по списку FILES.txt. Видео — public/video/hero.mp4. После замены выполните npm run build.

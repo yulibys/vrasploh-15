@@ -14,7 +14,7 @@ cpSync("public", "dist", {
 const art = (n) => read("public/art/" + n + ".svg", "utf8");
 
 for (const personal of [false, true]) {
-  const video = JSON.stringify(["hero.mp4", personal ? "glove-door.mp4" : "restaurant.mp4"].find(n => existsSync("public/video/"+n)) || false);
+  const video = JSON.stringify(["hero.mp4"].find(n => existsSync("public/video/"+n)) || false);
   const title = personal ? "Розыгрыш для себя" : "Бюро ситуативного юмора";
   write(
     "dist/" + (personal ? "self" : "index") + ".html",

@@ -69,32 +69,10 @@ const links = (obj) =>
     .join("");
 const icon = (n, c = "") =>
   `<img class="icon ${c}" src="art/${n}.svg" alt="" draggable="false">`;
-const originals = {
-  "secret": "glove-door",
-  "team-01": "ilya",
-  "team-02": "anton",
-  "team-03": "vera",
-  "team-04": "pavel",
-  "team-05": "anna",
-  "team-06": "lev",
-  "team-07": "mark",
-  "team-08": "nina",
-  "review-01": "review-tour",
-  "review-02": "review-theatre",
-  "review-03": "review-interview",
-  "case-01": "encounter",
-  "case-02": "interview",
-  "case-03": "rehearsal",
-  "case-04": "restaurant",
-  "case-05": "queue",
-  "case-06": "keys"
-};
-const photo = (name) => {
-  const n = photos.includes(name + ".webp") ? name : originals[name] || name;
-  return !photos.includes(n + ".webp")
+const photo = (n) =>
+  !photos.includes(n + ".webp")
     ? '<span class="photo"></span>'
     : `<span class="photo"><img alt="" loading="lazy" src="photos/${n}.webp" onerror="this.remove()"></span>`;
-};
 const cta = (href = "#order", label = "Записаться на беседу") =>
   `<${href ? 'a href="' + href + '"' : 'button type="submit"'} class="cta"><span>${label}</span><i aria-hidden="true"></i></${href ? "a" : "button"}>`;
 const line = (path, w = 1440, h = 900) =>
@@ -133,14 +111,14 @@ ${icon("star") + icon("question") + icon("pair")}</h1>
 ${icon("wink") + icon("arrow") + icon("dot") + line("M87.2 0 V12 Q87.2 19 94 19 H96 Q99 19 99 32 V51 Q99 64 95 64 H56 Q50 64 50 86 V100", 100, 100)}</div></section>
 <section id="how">${line("M720 0 V52 Q720 120 652 120 H95 Q20 120 20 195 V430 Q20 495 85 495 H455 Q505 495 505 530 T555 565 H880 Q930 565 930 600 T980 635 H1355 Q1420 635 1420 700 V1050", 1440, 1050)}
 <div class="split">${title(s[0])}<p>${s[1]}</p></div><div class="steps">${["quote", "star", "bang"].map((n, i) => `<article>${icon(n)}<strong>${s[i * 3 + 2]}</strong><h3>${s[i * 3 + 3]}</h3><p>${s[i * 3 + 4]}</p></article>`).join("")}</div>${cta()}</section>
-<section class="dark" id="rules">${photo(personal ? "secret" : "principles")}<div>${title(r[0])}${["pair", "wink", "arrow"].map((n, i) => `<article>${icon(n)}<div><h3>${r[i * 2 + 1]}</h3><p>${r[i * 2 + 2]}</p></div></article>`).join("")}</div>${line(personal ? "M1420 0 V900" : "M1420 0 V760 Q1420 825 1355 825 H830 Q770 825 770 900")}${icon("dot", "right")}</section>
+<section class="dark" id="rules">${photo(personal ? "secret" : "principles-new")}<div>${title(r[0])}${["pair", "wink", "arrow"].map((n, i) => `<article>${icon(n)}<div><h3>${r[i * 2 + 1]}</h3><p>${r[i * 2 + 2]}</p></div></article>`).join("")}</div>${line(personal ? "M1420 0 V900" : "M1420 0 V760 Q1420 825 1355 825 H830 Q770 825 770 900")}${icon("dot", "right")}</section>
 ${
   personal
     ? ""
     : `<section id="works">${line("M770 0 Q770 40 720 40 H85 Q20 40 20 105 V1280 Q20 1350 90 1350 H1370 Q1420 1350 1420 1400", 1440, 1400)}${icon("dot", "left")}
 <div class="gallery"><div class="caption">${title("Примеры\nпостановок")}<p>Шесть историй, которые начались<br>как обычный день</p></div>
 ${projects.map(([t], i) => `<button class="case c${i}" data-index="${i}">${photo("case-0" + (i + 1))}<span>0${i + 1}  ${t}</span></button>`).join("")}</div>
-<div class="actions"><div class="trio"><b></b><b></b>${icon("arrow")}</div>${cta("#price", "Узнать стоимость")}</div></section>
+<div class="actions"><div class="trio">${icon("wink")}${icon("smile")}</div>${cta("#price", "Узнать стоимость")}</div></section>
 <section id="reviews" class="dark">${line("M1420 0 V900")}${icon("dot", "right")}${title("Отзывы участников")}
 <div class="reviews">${["shock", "wink", "smile"].map((n, i) => `<button class="review" aria-expanded="${!i}"><span class="author">${icon(n)}${reviews[i * 3]}</span><span class="story">${photo("review-0" + (i + 1))}<span><strong>${reviews[i * 3 + 1]}</strong>${reviews[i * 3 + 2]}</span></span></button>`).join("")}</div></section>`
 }
@@ -242,7 +220,7 @@ const watch = new IntersectionObserver(
   { threshold: 0.035 },
 );
 all(
-  "section,footer,.pile,.rate,.case,.steps article,.crew button,.panel",
+  "section,footer,.actions,.pile,.rate,.case,.steps article,.crew button,.panel",
 ).forEach((n) => watch.observe(n));
 const intro = async () => {
   if (reduced || (location.hash && location.hash !== "#top")) return;
@@ -488,11 +466,14 @@ all(".line").forEach((svg) => {
 });
 const cover = $(".hero");
 function alignHero() {
+  const scale = innerWidth > 760 ? Math.min(1, Math.max(.54, (innerHeight - 55) / (innerWidth * .54))) : 1;
+  cover.style.zoom = scale;
+
   const path = cover.querySelector(".line"),
     mark = $(".pitch .icon").getBoundingClientRect();
   const y = mark.top + (53.5825 / 67) * mark.height;
-  path.style.top = y - cover.getBoundingClientRect().top + "px";
-  path.style.height = $("#top").getBoundingClientRect().bottom - y + 1 + "px";
+  path.style.top = (y - cover.getBoundingClientRect().top) / scale + "px";
+  path.style.height = ($("#top").getBoundingClientRect().bottom - y + 1) / scale + "px";
   path.dispatchEvent(new Event("align"));
 }
 const heroObserver = new ResizeObserver(alignHero);
