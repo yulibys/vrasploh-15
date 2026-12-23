@@ -2060,3 +2060,11 @@ a:focus-visible {
  #top[data-layout=corner] h1{width:100%;margin:0}
  #top[data-layout=corner] .hero{margin-bottom:max(4svh,22px)}
 }
+
+/* Знаки привязаны к ширине слова */
+#top[data-layout=corner] h1 {container-type:inline-size}
+#top[data-layout=corner] h1 .eyes {display:block;width:2%;right:19%;top:-16%;box-shadow:4cqw 0 var(--sun)}
+#top[data-layout=corner] h1 img:nth-of-type(2){display:block;right:1%;left:auto;width:5.8%;top:-55%;transform:rotate(13deg)}
+#top[data-layout=corner] h1 img:nth-of-type(3){display:block;left:57%;width:4%;top:-29%}
+#rules:has(.photo) article:first-of-type p {text-wrap:balance}
+main:has(#team) #rules article:first-of-type p {max-width:min(100%,16.8em)}

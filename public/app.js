@@ -111,7 +111,7 @@ ${icon("star") + icon("question") + icon("pair")}</h1>
 ${icon("wink") + icon("arrow") + icon("dot") + line("M87.2 0 V12 Q87.2 19 94 19 H96 Q99 19 99 32 V51 Q99 64 95 64 H56 Q50 64 50 86 V100", 100, 100)}</div></section>
 <section id="how">${line("M720 0 V52 Q720 120 652 120 H95 Q20 120 20 195 V430 Q20 495 85 495 H455 Q505 495 505 530 T555 565 H880 Q930 565 930 600 T980 635 H1355 Q1420 635 1420 700 V1050", 1440, 1050)}
 <div class="split">${title(s[0])}<p>${s[1]}</p></div><div class="steps">${["quote", "star", "bang"].map((n, i) => `<article>${icon(n)}<strong>${s[i * 3 + 2]}</strong><h3>${s[i * 3 + 3]}</h3><p>${s[i * 3 + 4]}</p></article>`).join("")}</div>${cta()}</section>
-<section class="dark" id="rules">${photo(personal ? "secret" : "principles-new")}<div>${title(r[0])}${["pair", "wink", "arrow"].map((n, i) => `<article>${icon(n)}<div><h3>${r[i * 2 + 1]}</h3><p>${r[i * 2 + 2]}</p></div></article>`).join("")}</div>${line(personal ? "M1420 0 V900" : "M1420 0 V760 Q1420 825 1355 825 H830 Q770 825 770 900")}${icon("dot", "right")}</section>
+<section class="dark" id="rules">${photo(personal ? "secret" : "principles-new")}<div>${title(r[0])}${["pair", "wink", "arrow"].map((n, i) => `<article>${icon(n)}<div><h3>${r[i * 2 + 1]}</h3><p>${!personal && i === 0 ? r[2].replace("\n", " ") : r[i * 2 + 2]}</p></div></article>`).join("")}</div>${line(personal ? "M1420 0 V900" : "M1420 0 V760 Q1420 825 1355 825 H830 Q770 825 770 900")}${icon("dot", "right")}</section>
 ${
   personal
     ? ""
