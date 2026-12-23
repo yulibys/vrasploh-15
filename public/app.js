@@ -464,21 +464,7 @@ all(".line").forEach((svg) => {
   new ResizeObserver(draw).observe(svg);
   draw();
 });
-const cover = $(".hero");
-function alignHero() {
-  const scale = innerWidth > 760 ? Math.min(1, Math.max(.54, (innerHeight - 55) / (innerWidth * .54))) : 1;
-  cover.style.zoom = scale;
-
-  const path = cover.querySelector(".line"),
-    mark = $(".pitch .icon").getBoundingClientRect();
-  const y = mark.top + (53.5825 / 67) * mark.height;
-  path.style.top = (y - cover.getBoundingClientRect().top) / scale + "px";
-  path.style.height = ($("#top").getBoundingClientRect().bottom - y + 1) / scale + "px";
-  path.dispatchEvent(new Event("align"));
-}
-const heroObserver = new ResizeObserver(alignHero);
-for (const node of [$("#top"), cover, $(".pitch"), $(".pitch .icon")])
-  heroObserver.observe(node);
-addEventListener("resize", alignHero);
-document.fonts.ready.then(alignHero);
-alignHero();
+// Hero layout: bottom, corner, strip
+const defaultHero = "corner";
+const candidate = new URLSearchParams(location.search).get("hero");
+$("#top").dataset.layout = ["bottom","corner","strip"].includes(candidate) ? candidate : defaultHero;
