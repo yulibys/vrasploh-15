@@ -1939,7 +1939,7 @@ a:focus-visible {
     padding: 6px 9px;
   }
 }
-.brand svg path:first-child, .intro svg path:first-child {fill:var(--sun)}
+.brand, .intro div {justify-content:flex-start;column-gap:3.5%}
 .trio .icon {width:clamp(2.6rem,5vw,5.75rem);transform-origin:50% 95%}
 .trio .icon + .icon {margin-left:-12%;top:.45rem}
 @media(min-width:761px){
